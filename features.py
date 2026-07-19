@@ -13,8 +13,7 @@ import pandas as pd
 from scipy.optimize import curve_fit
 import sys, os
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
-from data.generate_data import FREQS, OMEGA, cole_cole
+from generate_data import FREQS, OMEGA, cole_cole
 
 
 def _cc_model_flat(omega, rho0, m, log10_tau, c):

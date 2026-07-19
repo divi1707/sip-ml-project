@@ -107,6 +107,9 @@ def generate_dataset(n_per_class=300, noise_level=0.03):
 
 if __name__ == "__main__":
     df = generate_dataset(n_per_class=300)
-    df.to_csv("/home/claude/sip_ml_project/data/synthetic_sip_data.csv", index=False)
-    print(f"Generated {len(df)} synthetic SIP spectra -> data/synthetic_sip_data.csv")
+    import os
+    os.makedirs(os.path.dirname(__file__), exist_ok=True)
+    out_path = os.path.join(os.path.dirname(__file__), "synthetic_sip_data.csv")
+    df.to_csv(out_path, index=False)
+    print(f"Generated {len(df)} synthetic SIP spectra -> {out_path}")
     print(df["class_name"].value_counts())
