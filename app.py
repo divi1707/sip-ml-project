@@ -14,8 +14,8 @@ import joblib
 import streamlit as st
 import matplotlib.pyplot as plt
 
-from data.generate_data import FREQS, CLASSES, cole_cole, sample_params, add_noise
-from src.features import build_ml_features
+from generate_data import FREQS, CLASSES, cole_cole, sample_params, add_noise
+from features import build_ml_features
 
 OUT = "outputs"
 
@@ -50,6 +50,16 @@ with st.expander("About this project", expanded=False):
 
 @st.cache_resource
 def load_models():
+    model_files = ["classifier_model.joblib", "regressor_model.joblib", "scaler.joblib"]
+    missing = [f for f in model_files if not os.path.exists(f"{OUT}/{f}")]
+    if missing:
+        with st.spinner("First launch: training models (takes ~30-60s)..."):
+            data_path = "synthetic_sip_data.csv"
+            if not os.path.exists(data_path):
+                from generate_data import generate_dataset
+                generate_dataset(n_per_class=300).to_csv(data_path, index=False)
+            from train_models import main as train_main
+            train_main()
     clf = joblib.load(f"{OUT}/classifier_model.joblib")
     reg = joblib.load(f"{OUT}/regressor_model.joblib")
     scaler = joblib.load(f"{OUT}/scaler.joblib")
@@ -69,7 +79,7 @@ seed = st.sidebar.number_input("Random seed", value=1, step=1)
 
 if st.sidebar.button("Generate & Predict"):
     rng_state = np.random.default_rng(int(seed))
-    import data.generate_data as gd
+    import generate_data as gd
     gd.RNG = rng_state
     rho0, m, tau, c = sample_params(cls_id)
     rho_clean = cole_cole(rho0, m, tau, c)

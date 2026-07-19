@@ -6,7 +6,7 @@ Train and evaluate:
      (compared against classical nonlinear curve-fit inversion)
 """
 import sys, os, time
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+sys.path.append(os.path.dirname(__file__))
 
 import numpy as np
 import pandas as pd
@@ -19,15 +19,16 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from data.generate_data import CLASSES
-from src.features import build_ml_features, run_classical_inversion_benchmark
+from generate_data import CLASSES
+from features import build_ml_features, run_classical_inversion_benchmark
 
-OUT = "/home/claude/sip_ml_project/outputs"
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(PROJECT_ROOT, "outputs")
 os.makedirs(OUT, exist_ok=True)
 
 
 def main():
-    df = pd.read_csv("/home/claude/sip_ml_project/data/synthetic_sip_data.csv")
+    df = pd.read_csv(os.path.join(PROJECT_ROOT, "synthetic_sip_data.csv"))
     X, feat_names = build_ml_features(df)
     y_class = df["class"].values
     y_params = df[["m_true", "tau_true", "c_true"]].copy()
