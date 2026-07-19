@@ -1,0 +1,2 @@
+unzip sip_ml_project.zip -d sip_ml_project
+cd sip_ml_project
